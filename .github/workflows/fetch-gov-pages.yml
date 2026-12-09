@@ -1,0 +1,45 @@
+name: Fetch government pages (given URLs)
+
+# Manual only. Some .gov sites (senate.gov) return 403 to non-U.S. networks. This fetches the given pages
+# on a U.S. runner, plus any PDF they link to on the same site. Results are uploaded as a short-lived
+# artifact and are NOT committed to this repository.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Space-separated page URLs"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch pages and linked PDFs
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          mkdir -p out
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36"
+          i=0
+          for u in $URLS; do
+            i=$((i+1))
+            curl -sSL -A "$UA" --max-time 60 -o "out/page_$i.html" -w "$u -> HTTP %{http_code}\n" "$u" | tee -a out/log.txt || true
+            host=$(echo "$u" | awk -F/ '{print $1"//"$3}')
+            grep -oiE 'href="[^"]+"' "out/page_$i.html" | sed -E 's/^href="//; s/"$//' | grep -iE '\.pdf|/imo/media/doc/|download' | sort -u > "out/links_$i.txt" || true
+            j=0
+            while read -r l; do
+              case "$l" in http*) full="$l";; /*) full="$host$l";; *) continue;; esac
+              j=$((j+1))
+              curl -sSL -A "$UA" --max-time 300 -o "out/doc_${i}_$j.bin" -w "$full -> HTTP %{http_code} %{size_download}B\n" "$full" | tee -a out/log.txt || true
+            done < "out/links_$i.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gov-pages-${{ github.run_id }}
+          path: out/
+          retention-days: 3
