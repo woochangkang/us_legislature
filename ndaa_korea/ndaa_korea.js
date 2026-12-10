@@ -140,7 +140,7 @@
     sq.addEventListener("input", search);
   }
 
-  // member x vote matrix (votes tab): rendered from data/member_votes.json
+  // member x vote matrix (votes tab): rendered from member_votes.json embedded in the page
   var vmTable = document.getElementById("vm-table");
   if (vmTable) {
     var meta = JSON.parse(document.getElementById("vote-meta").textContent);
@@ -173,10 +173,10 @@
       vn.textContent = "의원 " + n + "명 · 표결 " + cols.length + "건";
     }
     [vq, vch, vp, vrel].forEach(function (el) { el.addEventListener("input", drawVotes); });
-    fetch("data/member_votes.json").then(function (r) { return r.json(); }).then(function (d) {
-      members = d.members;
+    try {
+      members = JSON.parse(document.getElementById("member-votes-data").textContent).members;
       drawVotes();
-    }).catch(function () { vmTable.tBodies[0].innerHTML = '<tr><td class="small">표결 자료를 불러오지 못했습니다. data/member_votes.json을 직접 내려받아 보세요.</td></tr>'; });
+    } catch (err) { vmTable.tBodies[0].innerHTML = '<tr><td class="small">표결 자료를 불러오지 못했습니다.</td></tr>'; }
     Array.prototype.slice.call(document.querySelectorAll("button[data-mv]")).forEach(function (b) {
       b.addEventListener("click", function () {
         vq.value = b.dataset.mv; vch.value = ""; vp.value = ""; vrel.value = "";

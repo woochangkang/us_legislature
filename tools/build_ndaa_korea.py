@@ -727,6 +727,9 @@ def build():
     tabs = [("overview", "1 개요"), ("provisions", "2 현행 조항"), ("compare", "3 하원·상원"),
             ("actors", "4 행위자"), ("positions", "5 입장"), ("votes", "6 표결"), ("lobby", "7 로비"), ("evolution", "8 진화"), ("archive", "근거 자료실")]
     nav = "".join(f'<a href="#{i}" data-tab="{i}">{e(label)}</a>' for i, label in tabs)
+    # embedded so the encrypted page needs no plaintext data file on the site
+    member_votes_json = json.dumps(json.loads((DATA / "member_votes.json").read_text(encoding="utf-8")),
+                                   ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NDAA 속의 한국</title>
@@ -735,6 +738,7 @@ def build():
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="ndaa_korea.css">
 <link rel="canonical" href="https://woochangkang.github.io/us_legislature/ndaa_korea/">
+<script type="application/json" id="member-votes-data">{member_votes_json}</script>
 </head><body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header><div class="mast"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>입법 증거 아틀라스</a><span class="period">{e(nar['period'])}</span></div>

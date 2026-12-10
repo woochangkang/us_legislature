@@ -34,7 +34,6 @@ SKIP_DIRS = {".git", ".github", ".plain", "tools", "coupang/data", "coupang/docu
 EMBED = {
     "ira/viewer.html": {"research-data.json": "ira/research-data.json", "highlights.json": "ira/highlights.json"},
     "ira/index.html": {f"procedure/{n}.json": f"ira/procedure/{n}.json" for n in ("amendments", "sponsors", "votes", "committee")},
-    "ndaa_korea/index.html": {"data/member_votes.json": "ndaa_korea/data/member_votes.json"},
 }
 SHIM = ("<script>(function(){var E=JSON.parse(document.getElementById('embedded-data').textContent);var f=window.fetch.bind(window);"
         "window.fetch=function(u,o){var k=String(u&&u.url||u).split('?')[0].split('#')[0].replace(/^\\.\\//,'');"
