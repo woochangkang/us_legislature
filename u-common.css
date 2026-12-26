@@ -1,0 +1,58 @@
+/* 미국 연구 사이트 공통 요소. 정본은 projects/US_Congress/site_common/u-common.css 이고 사이트마다 복사해 쓴다. 이름은 모두 u- 로 시작해 사이트 고유 CSS와 겹치지 않는다.
+   사이트마다 바꿀 값은 --u-bg, --u-card, --u-fg, --u-muted, --u-line, --u-accent 여섯 개뿐이다.
+   상태색(--s-*)은 조기경보 화면의 값을 그대로 옮겼고 사이트에서 바꾸지 않는다. */
+:root{--u-bg:#fafaf7;--u-card:#fff;--u-fg:#1f2328;--u-muted:#5b6470;--u-line:#dcdfe3;--u-accent:#2f4b7c;--u-ctl:#7b8490;--mix:9%;
+ --s-pres:#6d28d9;--s-one:#15803d;--s-fail:#b42318;--s-live:#4c51bf;--s-stale:#6b5a4a;--s-end:#3d6059}
+.s-pres{--c:var(--s-pres)}.s-one{--c:var(--s-one)}.s-fail{--c:var(--s-fail)}.s-live{--c:var(--s-live)}.s-stale{--c:var(--s-stale)}.s-end{--c:var(--s-end)}.s-none{--c:var(--u-accent)}
+/* 1 허브로 돌아가는 줄. 모든 쪽의 맨 위 */
+.u-hub{font-size:13px;line-height:1.4;padding:5px 16px;background:var(--u-hub-bg,var(--u-bg));color:var(--u-hub-fg,var(--u-muted))}
+.u-hub a{color:inherit;text-decoration:none}.u-hub a:hover{text-decoration:underline}.u-hub>*{display:block;max-width:var(--u-w,1120px);margin:0 auto}
+/* 2 기준일. 제목 바로 옆이나 아래 한 줄 */
+.u-asof{color:var(--u-muted);font-size:14px;font-weight:400;margin:4px 0 14px}.u-asof b{color:var(--u-fg);font-weight:600}
+/* 3 건수 단추와 거르기 */
+.u-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.u-chips button{font:inherit;font-size:14px;min-height:34px;border:1.5px solid var(--c);background:var(--u-card);color:var(--u-fg);border-radius:17px;padding:3px 12px;cursor:pointer}
+.u-chips i{font-style:normal;font-weight:700;color:var(--c);margin-right:5px}.u-chips button[aria-pressed=true]{background:var(--c);color:var(--u-card)}.u-chips button[aria-pressed=true] i{color:inherit}
+.u-chips button:disabled{opacity:.55;cursor:default}
+.u-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.u-filters input,.u-filters select{font:inherit;font-size:15px;min-height:36px;border:1px solid var(--u-ctl);border-radius:6px;padding:4px 9px;background:var(--u-card);color:var(--u-fg)}
+.u-filters input{flex:1 1 280px;min-width:0}.u-n{font-size:13px;color:var(--u-muted);margin:0 0 10px}
+/* 4 묶음 띠와 펼치는 행 */
+.u-sec{border:1px solid var(--c);border-radius:9px;background:color-mix(in srgb,var(--c) var(--mix),var(--u-bg));padding:0 6px 4px;margin:0 0 20px}
+.u-band{position:sticky;top:var(--hd,0px);z-index:3;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;background:var(--c);color:var(--u-card);margin:0 -6px;padding:7px 14px;border-radius:8px 8px 0 0}
+.u-band i{font-style:normal;font-weight:700;font-size:17px;min-width:1.1em;text-align:center}.u-band h2,.u-band h3{margin:0;padding:0;border:0;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;color:inherit}.u-band span{font-size:14px}
+details.u-sec{border-style:dashed;padding-bottom:0;margin-bottom:12px}details.u-sec[open]{padding-bottom:4px}
+details.u-sec>.u-band{background:color-mix(in srgb,var(--c) 14%,var(--u-bg));color:var(--u-fg);cursor:pointer;list-style:none;border-radius:8px}
+details.u-sec>.u-band::-webkit-details-marker{display:none}details.u-sec>.u-band::after{content:"펼치기";margin-left:auto;font-size:14px;color:var(--u-accent);text-decoration:underline}details.u-sec[open]>.u-band::after{content:"접기"}
+.u-row{background:var(--u-card);color:var(--u-fg);border:1px solid var(--u-line);border-left:5px solid var(--c);border-radius:7px;margin:5px 0;scroll-margin-top:calc(var(--hd,0px) + 50px)}
+.u-row>summary{list-style:none;color:var(--u-fg);cursor:pointer;padding:9px 13px;display:grid;grid-template-columns:minmax(0,1fr) var(--u-side,220px);gap:4px 22px;align-items:center}
+.u-row>summary::-webkit-details-marker{display:none}.u-row>summary:hover .u-nm{text-decoration:underline}.u-row:target{outline:3px solid var(--u-accent);outline-offset:1px}
+.u-row>summary>*{min-width:0;overflow-wrap:anywhere}.u-list{scroll-margin-top:calc(var(--hd,0px) + 12px)}
+.u-nm{word-break:keep-all;font-size:16px;font-weight:700;line-height:1.45}.u-one{display:block;font-size:15px;line-height:1.55;margin-top:1px}.u-sub{display:block;font-size:13px;color:var(--u-muted);line-height:1.5}
+.u-tag{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:4px;border:1px solid var(--u-line);background:var(--u-bg);color:var(--u-fg);margin-right:6px;vertical-align:1px}
+.u-meta{font-size:13.5px;line-height:1.6;color:var(--u-muted)}.u-meta b{color:var(--u-fg);font-weight:600}
+.u-dt{border-top:1px solid var(--u-line);padding:8px 15px 12px;font-size:15px;line-height:1.65;overflow-wrap:anywhere}.u-dt p{margin:6px 0;font-size:inherit}.u-dt ul{margin:6px 0;padding-left:1.2em}
+/* 5 단계 진행선 */
+.u-tr{display:grid;grid-template-columns:repeat(var(--n),1fr);font-size:12.5px;line-height:1.35;text-align:center;color:var(--u-muted)}
+.u-tr>span{position:relative;padding-top:27px}.u-tr>span::before{content:attr(data-m);position:absolute;left:50%;top:2px;transform:translateX(-50%);width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:var(--u-card);border:1.5px solid var(--u-ctl);z-index:1;font-size:11.5px;font-weight:700;line-height:17px;color:var(--u-card)}
+.u-tr>span:not(:first-child)::after{content:"";position:absolute;right:50%;width:100%;top:11px;border-top:1.5px dotted var(--u-ctl)}
+.u-tr .on::before{background:var(--u-accent);border-color:var(--u-accent)}.u-tr .on:not(:first-child)::after{border-top:3px solid var(--u-accent);top:10.5px}
+.u-tr .now{color:var(--u-fg);font-weight:700}.u-tr .now::before{background:var(--c);border-color:var(--c);box-shadow:0 0 0 2px var(--u-card),0 0 0 4px var(--c)}
+.u-tr .no::before{background:var(--s-fail);border-color:var(--s-fail)}.u-tr .na::before{border-style:dotted}
+/* 6 바닥글 한 줄 */
+.u-foot{border-top:1px solid var(--u-line);margin-top:36px;padding:14px 0 30px;font-size:13px;color:var(--u-muted);display:flex;flex-wrap:wrap;gap:4px 18px}.u-foot a{color:inherit}
+.u-main [hidden],.u-list [hidden]{display:none!important}
+@media(max-width:900px){.u-row>summary{grid-template-columns:minmax(0,1fr);padding:9px 11px}.u-filters select{flex:1 1 40%;min-width:0}.u-band span{flex-basis:100%;padding-left:calc(1.1em + 14px)}.u-sec{margin-bottom:16px}
+ .u-row:not([open]) .u-one{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+/* 글 칸 너비 */
+.u-prose{max-width:800px}
+/* 7 Quarto 사이트. 위 막대가 스크롤에 따라 숨으면 묶음 띠를 맨 위에 붙인다 */
+:root:has(#quarto-header.headroom--unpinned){--hd:0px!important}
+main .u-band h2,main .u-band h3{margin:0!important;opacity:1}.u-band .anchorjs-link{display:none}
+#quarto-header .u-hub{border-bottom:1px solid var(--u-line)}
+.nav-footer,.nav-footer .nav-footer-center,.nav-footer p{font-size:13px!important}
+/* 입법 아틀라스 값. 사례마다 쓰는 변수를 그대로 받는다(없으면 뒤의 값) */
+:root{--u-bg:var(--bg,#f6f5f1);--u-card:var(--paper,#fff);--u-fg:var(--ink,#14202e);--u-muted:var(--muted,#5b6876);--u-line:var(--line,#dfdcd3);--u-accent:var(--accent,#2f5fa8);--u-hub-bg:var(--deep,var(--navy,#0b1a2b));--u-hub-fg:var(--on-deep,#dbe6f2);--u-w:1120px;--u-side:470px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--mix:15%;--s-pres:#b794f6;--s-one:#6fd08c;--s-fail:#ff8a80;--s-live:#a5abff;--s-stale:#c3ad98;--s-end:#94c2b8;--u-ctl:#76808b}}
+:root[data-theme="dark"]{--mix:15%;--s-pres:#b794f6;--s-one:#6fd08c;--s-fail:#ff8a80;--s-live:#a5abff;--s-stale:#c3ad98;--s-end:#94c2b8;--u-ctl:#76808b}
+.title .u-asof{font-size:14px;color:var(--u-muted);margin:4px 0 10px}

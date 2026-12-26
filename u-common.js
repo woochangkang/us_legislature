@@ -1,0 +1,29 @@
+/* 공통 거르기. 정본은 projects/US_Congress/site_common/u-common.js. .u-list 안의 .u-row 를 건수 단추, 선택 상자, 검색어로 거른다. */
+(function(){
+ var L=document.querySelector('.u-list');if(!L)return;
+ var rows=[].slice.call(L.querySelectorAll('.u-row')),secs=[].slice.call(L.querySelectorAll('.u-sec')),
+     chips=[].slice.call(L.querySelectorAll('.u-chips button')),sel=[].slice.call(L.querySelectorAll('.u-filters select')),
+     q=L.querySelector('.u-filters input'),n=L.querySelector('.u-n'),folds=secs.filter(function(s){return s.tagName==='DETAILS'}),
+     init=folds.map(function(f){return f.open}),B='';
+ rows.forEach(function(r){r._t=r.textContent.toLowerCase()});
+ function draw(){
+  var w=q?q.value.trim().toLowerCase().split(/\s+/).filter(Boolean):[],k=0,on=!!(B||w.length||sel.some(function(s){return s.value}));
+  rows.forEach(function(r){
+   var ok=(!B||r.dataset.b===B)&&sel.every(function(s){return !s.value||r.dataset[s.dataset.k]===s.value})&&w.every(function(x){return r._t.indexOf(x)>=0});
+   r.hidden=!ok;if(ok)k++});
+  secs.forEach(function(s){s.hidden=!s.querySelector('.u-row:not([hidden])')});
+  folds.forEach(function(f,i){f.open=on?true:init[i]});
+  chips.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.b===B)});
+  if(n)n.textContent=on?rows.length+'건 가운데 '+k+'건 표시':n.dataset.all;
+ }
+ chips.forEach(function(b){b.onclick=function(){B=B===b.dataset.b?'':b.dataset.b;draw()}});
+ sel.forEach(function(s){s.onchange=draw});if(q)q.oninput=draw;
+ function clear(){B='';sel.forEach(function(s){s.value=''});if(q)q.value='';draw()}
+ function go(){var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  var t=h&&document.getElementById(h);if(!t||!L.contains(t))return;
+  if(t.dataset.old){clear();sel.forEach(function(s){if(s.dataset.k===t.dataset.old)s.value=t.dataset.v});draw();L.scrollIntoView();return} /* 옛 분야 주소 */
+  var r=t.closest('.u-row');if(!r)return;if(r.hidden)clear();
+  r.open=true;var s=r.closest('details.u-sec');if(s)s.open=true;r.scrollIntoView();r.querySelector('summary').focus({preventScroll:true})}
+ var bar=document.querySelector('[data-u-bar],#quarto-header');function hd(){document.documentElement.style.setProperty('--hd',(bar&&/sticky|fixed/.test(getComputedStyle(bar).position)?bar.offsetHeight:0)+'px')}
+ hd();addEventListener('resize',hd);addEventListener('load',function(){hd();go()});addEventListener('hashchange',go);go();
+})();
